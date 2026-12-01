@@ -1,5 +1,5 @@
 # syntax=docker/dockerfile:1
-FROM maven:3.9-eclipse-temurin-21 AS build
+FROM maven:3.10.0-eclipse-temurin-27 AS build
 WORKDIR /build
 COPY pom.xml .
 # Maven Central occasionally answers 502/503: retry a few times before failing the build.
