@@ -8,4 +8,5 @@ description = "Dummy credentials used only by tests, CI and documentation exampl
 regexes = [
   '''test-internal-key-0123456789''',
   '''ci-internal-key-0123456789''',
+  '''sk-abcdefghijklmnopqrstuvwxyz123456''',     # fake key in ai-service/tests/agents/test_memory.py: the test proves that secrets are removed from memory
 ]
