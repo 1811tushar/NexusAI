@@ -14,6 +14,8 @@ export async function signIn(page: Page, email: string) {
   await page.getByLabel('Password').fill(PASSWORD)
   await page.getByRole('button', { name: 'Sign in' }).click()
   await page.waitForURL('/')
+  // router 7 renders route changes inside startTransition: the URL can change before the shell (and its keyboard shortcuts) is mounted
+  await expect(page.getByRole('button', { name: 'Open user menu' })).toBeVisible()
 }
 export async function signOut(page: Page) {
   await page.getByRole('button', { name: 'Open user menu' }).click()
