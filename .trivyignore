@@ -1,5 +1,5 @@
-# Risk acceptance - reviewed 2026-11-03.
-# Group 1 (expires 2027-01-31): fixed ONLY in Spring Framework 7.0.9; no 6.2.x release contains the fix, and the project runs
+# Risk acceptance - reviewed 2026-12-19. The Tomcat entries were removed: tomcat.version is pinned to 10.1.59 in backend/pom.xml.
+# Spring Framework 7 only (expires 2027-01-31): fixed ONLY in Spring Framework 7.0.9; no 6.2.x release contains the fix, and the project runs
 # Spring Boot 3.5 (Framework 6.2). Revisit when migrating to Spring Boot 4 / Spring Framework 7.
 # Per the advisory titles the affected features are not used by this application - verify before relying on this:
 #   CVE-2026-47884: spring-webmvc XsltView path limitation (the app renders no XSLT views)
@@ -8,12 +8,3 @@
 CVE-2026-47884 exp:2027-01-31
 CVE-2026-47892 exp:2027-01-31
 CVE-2026-47890 exp:2027-01-31
-#
-# Group 2 (expires 2026-12-15, deliberately short): fixed only in Tomcat 10.1.58 (CVE-2026-65182/65905/68525) or 10.1.59 (CVE-2026-65637); neither is on Maven Central yet.
-# Per the advisory titles they concern Tomcat's own container-managed security (security constraints, DIGEST and FORM authenticators, strict SNI validation);
-# this application authenticates with JWT through Spring Security and defines no Tomcat realm or security constraints - verify before relying on this.
-# Action: as soon as 10.1.59 (or 10.1.58) resolves on Maven Central, raise <tomcat.version> in backend/pom.xml and delete the lines it fixes.
-CVE-2026-65182 exp:2026-12-15
-CVE-2026-65905 exp:2026-12-15
-CVE-2026-68525 exp:2026-12-15
-CVE-2026-65637 exp:2026-12-15

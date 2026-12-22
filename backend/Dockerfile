@@ -9,8 +9,11 @@ COPY src ./src
 RUN for i in 1 2 3; do mvn -B -q -Dmaven.test.skip=true package && cp target/nexusai-backend-*.jar app.jar && exit 0; echo "mvn package attempt $i failed, retrying"; sleep $((i*15)); done; exit 1
 
 FROM eclipse-temurin:21-jre
+# /usr/bin/pebble is a Go service manager shipped in the base image; this image starts java directly and never uses it, and its Go stdlib
+# carries fixable HIGH CVEs (Trivy gate), so it is removed instead of ignored.
 RUN apt-get update && apt-get upgrade -y --no-install-recommends && apt-get install -y --no-install-recommends curl \
     && rm -rf /var/lib/apt/lists/* \
+    && rm -f /usr/bin/pebble \
     && groupadd --system nexus && useradd --system --gid nexus --home /app nexus \
     && mkdir -p /data/uploads && chown -R nexus:nexus /data
 WORKDIR /app
